@@ -1,0 +1,6 @@
+<odoo>
+    <menuitem id="supplement_main_menu"
+              name="Supplement Store"
+              sequence="10"
+              web_icon="app_one,static/icons/icon.png"/>
+</odoo>

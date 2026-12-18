@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="app_one.SupplementDashboard">
+        <div class="o_action p-4">
+            <h1>Supplement Dashboard</h1>
+            <p class="fs-4">Total supplements: <strong t-out="this.state.total"/></p>
+            <button class="btn btn-primary" type="button" t-on-click="this.increment">
+                Click me
+            </button>
+            <p class="mt-3">Clicks: <strong t-out="this.state.clicks"/></p>
+        </div>
+    </t>
+</templates>

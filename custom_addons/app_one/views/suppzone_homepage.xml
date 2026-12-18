@@ -1,0 +1,156 @@
+<odoo>
+    <template id="suppzone_homepage" inherit_id="website.homepage" name="SUPPZONE Homepage">
+        <xpath expr="//div[@id='wrap']" position="replace">
+            <div id="wrap" class="oe_structure">
+                <style>
+                    .sz-home { --sz-blue: #14547d; --sz-dark: #121820; color: var(--sz-dark); }
+                    .sz-home h1, .sz-home h2, .sz-home h3 { font-weight: 900; }
+                    .sz-home .sz-hero {
+                        min-height: 580px;
+                        display: grid;
+                        place-items: center;
+                        padding: 5rem 1.25rem;
+                        text-align: center;
+                        color: white;
+                        background: linear-gradient(#0004, #0008),
+                            url('/app_one/static/src/img/suppzone-hero.webp') center / cover no-repeat #121820;
+                    }
+                    .sz-home .sz-hero h1 { color: white; font-size: clamp(3rem, 7vw, 5rem); }
+                    .sz-home .sz-hero p { max-width: 65rem; margin: 1rem auto 1.5rem; }
+                    .sz-home .sz-button {
+                        display: inline-block;
+                        padding: .75rem 1.5rem;
+                        border-radius: 50rem;
+                        background: var(--sz-blue);
+                        color: white;
+                        text-decoration: none;
+                    }
+                    .sz-home .sz-section { padding: clamp(3rem, 6vw, 5rem) 0; }
+                    .sz-home .sz-card {
+                        height: 100%;
+                        padding: 1.5rem;
+                        border: 1px solid #e6eaf0;
+                        border-radius: 1rem;
+                        background: white;
+                    }
+                    .sz-home .sz-feature {
+                        display: flex;
+                        align-items: flex-end;
+                        min-height: 21rem;
+                        padding: 1.75rem;
+                        border-radius: 1rem;
+                        background-position: center;
+                        background-size: cover;
+                        color: white;
+                    }
+                    .sz-home .sz-feature h3 { color: white; }
+                    .sz-home .sz-strip { padding: 1.25rem; text-align: center; background: var(--sz-blue); color: white; }
+                    .sz-home .sz-muted { background: #f3f6f8; }
+                    .sz-home .sz-product-photo { width: 100%; height: 12rem; object-fit: contain; }
+                    .sz-home details { padding: 1rem 0; border-bottom: 1px solid #e0e5eb; }
+                    .sz-home summary { font-weight: 700; cursor: pointer; }
+                </style>
+
+                <main class="sz-home">
+                    <section class="sz-hero">
+                        <div>
+                            <h1>Shop our products</h1>
+                            <p class="lead">SUPPZONE is a modern e-commerce store for gym supplements and sports nutrition. The website offers products such as whey protein, creatine, pre-workout, mass gainers, vitamins, and recovery supplements.</p>
+                            <a href="/shop" class="sz-button">Shop now</a>
+                        </div>
+                    </section>
+
+                    <section class="sz-section container">
+                        <h2 class="text-center mb-5">Why Choose SUPPZONE</h2>
+                        <div class="row g-4">
+                            <div class="col-md-4"><div class="sz-card">
+                                <h3 class="h5">Shop with Confidence</h3>
+                                <p class="mb-0">Enjoy a smooth shopping experience, secure checkout, and dedicated customer support.</p>
+                            </div></div>
+                            <div class="col-md-4"><div class="sz-card">
+                                <h3 class="h5">Fuel your Progress</h3>
+                                <p class="mb-0">Find the protein, vitamins, and performance supplements you need to keep pushing toward your goals.</p>
+                            </div></div>
+                            <div class="col-md-4"><div class="sz-card">
+                                <h3 class="h5">Products for every Fitness goal</h3>
+                                <p class="mb-0">Discover quality supplements designed to support your fitness journey, from muscle growth to recovery.</p>
+                            </div></div>
+                        </div>
+                    </section>
+
+                    <section class="container pb-5">
+                        <div class="row g-3">
+                            <div class="col-lg-4">
+                                <article class="sz-feature" style="background-image: linear-gradient(transparent, #000b), url('/app_one/static/src/img/home-creatine.webp');">
+                                    <div><div>Discover</div><h3>Creatine</h3><a href="/shop?search=Creatine" class="sz-button">Shop Creatine</a></div>
+                                </article>
+                            </div>
+                            <div class="col-lg-4">
+                                <article class="sz-feature" style="background-image: linear-gradient(transparent, #000b), url('/app_one/static/src/img/home-whey.webp');">
+                                    <div><h3>Whey Proteins</h3><a href="/shop?search=Whey" class="sz-button">Shop Whey Proteins</a></div>
+                                </article>
+                            </div>
+                            <div class="col-lg-4">
+                                <article class="sz-feature" style="background-image: linear-gradient(transparent, #000b), url('/app_one/static/src/img/home-fuel.webp');">
+                                    <div><h3>Fuel Your Goals</h3><p class="mb-0">Need a simple way to restock your favorite supplements? We make repeat orders quick and convenient for every member.</p></div>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="sz-strip">Free Shipping • Secure payment • Easy Returns</div>
+
+                    <section class="sz-section sz-muted">
+                        <div class="container">
+                            <div class="row g-4 text-center">
+                                <t t-foreach="[('Creatine', 'product-creatine', 'Creatine'), ('Pre-Workout', 'product-pre-workout', 'Pre-Workout'), ('Whey', 'product-whey', 'Whey'), ('Hydration', 'product-shaker', 'Shaker')]" t-as="card">
+                                    <div class="col-6 col-lg-3">
+                                        <article class="sz-card">
+                                            <img class="sz-product-photo mb-3" t-att-src="'/app_one/static/src/img/' + card[1]" t-att-alt="card[0]" loading="lazy"/>
+                                            <h3 class="h5" t-out="card[0]"/>
+                                            <a class="sz-button" t-att-href="'/shop?search=' + card[2]">View All</a>
+                                        </article>
+                                    </div>
+                                </t>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="sz-section container text-center">
+                        <div class="row g-4">
+                            <div class="col-6 col-lg-3"><div class="display-6 fw-bold">24/7</div>Customer Service</div>
+                            <div class="col-6 col-lg-3"><div class="display-6 fw-bold">45%</div>New orders</div>
+                            <div class="col-6 col-lg-3"><div class="display-6 fw-bold">8+</div>Best sellers</div>
+                            <div class="col-6 col-lg-3"><div class="display-6 fw-bold">15%</div>Muscle Gain</div>
+                        </div>
+                    </section>
+
+                    <section class="sz-section sz-muted">
+                        <div class="container">
+                            <h2 class="text-center">Customer reviews</h2>
+                            <p class="text-center mb-4">Selected reviews submitted on our product pages.</p>
+                            <div class="row g-4">
+                                <div class="col-md-4"><blockquote class="sz-card mb-0">
+                                    <p>Very Good Product, recommended.</p><footer>Marwan · Creatine Ganic</footer>
+                                </blockquote></div>
+                                <div class="col-md-4"><blockquote class="sz-card mb-0">
+                                    <p>I like it , fantastic</p><footer>Kareem · Creatine Ganic</footer>
+                                </blockquote></div>
+                                <div class="col-md-4"><blockquote class="sz-card mb-0">
+                                    <p>Helpful to mix the creatine with water or milk to drink for empowerment</p><footer>Mohamed Wael · Smart Shaker</footer>
+                                </blockquote></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="sz-section container">
+                        <h2 class="text-center mb-4">Frequently asked questions</h2>
+                        <details><summary>What supplements do you offer?</summary><p class="mt-2 mb-0">Browse <a href="/shop">the shop</a> for creatine, whey protein, pre-workout, and accessories.</p></details>
+                        <details><summary>How do I contact customer support?</summary><p class="mt-2 mb-0">Email <a href="mailto:info@suppzone.com">info@suppzone.com</a>.</p></details>
+                        <details><summary>What is your return policy?</summary><p class="mt-2 mb-0">Contact <a href="mailto:info@suppzone.com">customer support</a> for the return policy and instructions for your order.</p></details>
+                    </section>
+                </main>
+            </div>
+        </xpath>
+    </template>
+</odoo>

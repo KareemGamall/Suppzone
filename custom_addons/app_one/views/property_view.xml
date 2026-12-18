@@ -1,0 +1,85 @@
+
+<odoo>
+
+    <!-- Supplement List View -->
+    <record id="supplement_list_view" model="ir.ui.view">
+        <field name="name">supplement.list.view</field>
+        <field name="model">supplement</field>
+        <field name="arch" type="xml">
+            <list class="header_theme">
+                <field name="name"/>
+                <field name="category"/>
+                <field name="price"/>
+                <field name="stock_quantity"/>
+                <field name="available"/>
+                <field name="date_added"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Supplement Form View -->
+    <record id="supplement_form_view" model="ir.ui.view">
+        <field name="name">supplement.form.view</field>
+        <field name="model">supplement</field>
+        <field name="arch" type="xml">
+            <form>
+<header>
+    <field name="state" widget="statusbar"
+           options="{'clickable': 1}"/>
+</header>
+ 		<sheet>
+    	<div class="oe_title">
+        <label for="name"/>
+        <h1><field name="name"/></h1>
+   	 </div>
+   	 <group>
+        <group string="Product Details">
+            <field name="category"/>
+            <field name="description"/>
+       	 </group>
+        	<group string="Inventory and Pricing">
+            <field name="price"/>
+            <field name="stock_quantity"/>
+            <field name="available"/>
+            <field name="date_added"/>
+        		</group>
+    		</group>
+		</sheet>
+            </form>
+        </field>
+    </record>
+	<record id="supplement_search_view" model="ir.ui.view">
+    <field name="name">supplement.search.view</field>
+    <field name="model">supplement</field>
+    <field name="arch" type="xml">
+        <search>
+            <field name="name"/>
+            <field name="category"/>
+		<filter name="available_only" string="Available"
+        domain="[('available', '=', True)]"/>
+<filter name="unavailable_only" string="Unavailable"
+        domain="[('available', '=', False)]"/>
+<separator/>
+<filter name="group_by_category" string="Category"
+        context="{'group_by': 'category'}"/>
+<filter name="group_by_availability" string="Availability"
+        context="{'group_by': 'available'}"/>
+        </search>
+    </field>
+</record>
+    <!-- Supplement Action -->
+    <record id="supplement_action" model="ir.actions.act_window">
+        <field name="name">Supplements</field>
+        <field name="res_model">supplement</field>
+        <field name="view_mode">list,form</field>
+	<field name="search_view_id" ref="supplement_search_view"/>
+    </record>
+
+    <!-- Supplements Submenu -->
+    <menuitem id="supplement_menu_item"
+              name="Supplements"
+              parent="supplement_main_menu"
+              action="supplement_action"/>
+
+</odoo>
+
