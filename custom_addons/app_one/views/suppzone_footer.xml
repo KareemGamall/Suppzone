@@ -1,0 +1,33 @@
+<odoo>
+    <template id="suppzone_footer" inherit_id="website.layout" name="SUPPZONE Footer" priority="90">
+        <xpath expr="//div[@id='footer']" position="replace">
+            <footer id="footer" class="oe_structure sz-footer" t-ignore="true" t-if="not no_footer">
+                <div class="container">
+                    <div class="row g-4">
+                        <div class="col-lg-5">
+                            <a class="sz-footer-brand" href="/">
+                                <img src="/app_one/static/src/img/suppzone-logo.webp" alt="SUPPZONE" loading="lazy"/>
+                            </a>
+                            <p>Supplements and sports nutrition for training, recovery, and everyday routines.</p>
+                        </div>
+                        <div class="col-6 col-lg-3">
+                            <h2>Explore</h2>
+                            <ul>
+                                <li><a href="/shop">Shop all products</a></li>
+                                <li><a href="/categories">Browse categories</a></li>
+                            </ul>
+                        </div>
+                        <div class="col-6 col-lg-4">
+                            <h2>Contact</h2>
+                            <ul>
+                                <li><a href="/contactus">Contact us</a></li>
+                                <li><a href="mailto:info@suppzone.com">info@suppzone.com</a></li>
+                                <li>Cairo, Nasr City near Alahly club</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </footer>
+        </xpath>
+    </template>
+</odoo>

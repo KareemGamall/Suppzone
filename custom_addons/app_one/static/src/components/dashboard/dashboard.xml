@@ -4,6 +4,35 @@
         <div class="o_action p-4">
             <h1>Supplement Dashboard</h1>
             <p class="fs-4">Total supplements: <strong t-out="this.state.total"/></p>
+            <t t-if="this.state.loading">
+                <p role="status">Loading store metrics…</p>
+            </t>
+            <t t-elif="!this.state.metricsAvailable">
+                <p class="alert alert-warning" role="status">
+                    Sales metrics are unavailable for your account. Ask an administrator for sales reporting access.
+                </p>
+            </t>
+            <t t-else="">
+                <section class="mt-4">
+                    <h2 class="h4">Top-selling products</h2>
+                    <p class="text-muted">Units from confirmed sales orders, excluding delivery lines.</p>
+                    <table t-if="this.state.topProducts.length" class="table table-sm w-auto">
+                        <thead><tr><th scope="col">Product</th><th scope="col">Units sold</th></tr></thead>
+                        <tbody>
+                            <tr t-foreach="this.state.topProducts" t-as="product" t-key="product.name">
+                                <td t-out="product.name"/>
+                                <td t-out="product.units"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p t-else="">No confirmed product sales yet.</p>
+                </section>
+                <section class="mt-4">
+                    <h2 class="h4">Abandoned carts awaiting recovery</h2>
+                    <p class="text-muted">Open website carts with items older than the website's configured abandonment delay.</p>
+                    <p class="fs-4"><strong t-out="this.state.abandonedCartCount"/></p>
+                </section>
+            </t>
             <button class="btn btn-primary" type="button" t-on-click="this.increment">
                 Click me
             </button>

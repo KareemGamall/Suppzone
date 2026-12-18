@@ -1,0 +1,83 @@
+<odoo>
+    <template id="suppzone_categories_page" name="SUPPZONE Categories">
+        <t t-call="website.layout">
+            <div id="wrap" class="oe_structure sz-categories-page">
+                <section class="sz-categories-hero">
+                    <div class="container">
+                        <p class="sz-section-eyebrow">SUPPZONE / Categories</p>
+                        <h1>Find your training essentials</h1>
+                        <p>Browse our supplements and accessories by category.</p>
+                    </div>
+                </section>
+
+                <main class="container sz-categories-content">
+                    <section class="sz-category-group">
+                        <div class="sz-section-heading">
+                            <div>
+                                <p class="sz-section-eyebrow">SUPPZONE Supplements</p>
+                                <h2>Shop supplements</h2>
+                            </div>
+                            <a class="sz-text-link" t-att-href="request.env.ref('app_one.suppzone_demo_category').sudo().website_url">All supplements <span aria-hidden="true">→</span></a>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-6 col-lg-4">
+                                <article class="sz-category-card sz-category-page-card">
+                                    <a class="sz-category-card-link" t-att-href="request.env.ref('app_one.public_category_creatine').sudo().website_url">
+                                        <img class="sz-product-photo" src="/app_one/static/src/img/catalog-creatine-ganic.webp" alt="Creatine" loading="lazy"/>
+                                        <div class="sz-category-card-copy"><p class="sz-category-eyebrow">Supplements</p><h3>Creatine</h3><span class="sz-category-link-label">View products <span aria-hidden="true">→</span></span></div>
+                                    </a>
+                                </article>
+                            </div>
+                            <div class="col-6 col-lg-4">
+                                <article class="sz-category-card sz-category-page-card">
+                                    <a class="sz-category-card-link" t-att-href="request.env.ref('app_one.public_category_whey').sudo().website_url">
+                                        <img class="sz-product-photo" src="/app_one/static/src/img/catalog-whey-protein.webp" alt="Protein" loading="lazy"/>
+                                        <div class="sz-category-card-copy"><p class="sz-category-eyebrow">Supplements</p><h3>Protein</h3><span class="sz-category-link-label">View products <span aria-hidden="true">→</span></span></div>
+                                    </a>
+                                </article>
+                            </div>
+                            <div class="col-6 col-lg-4">
+                                <article class="sz-category-card sz-category-page-card">
+                                    <a class="sz-category-card-link" t-att-href="request.env.ref('app_one.public_category_pre_workout').sudo().website_url">
+                                        <img class="sz-product-photo" src="/app_one/static/src/img/catalog-pre-workout.webp" alt="Pre-Workout" loading="lazy"/>
+                                        <div class="sz-category-card-copy"><p class="sz-category-eyebrow">Supplements</p><h3>Pre-Workout</h3><span class="sz-category-link-label">View products <span aria-hidden="true">→</span></span></div>
+                                    </a>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="sz-category-group">
+                        <div class="sz-section-heading">
+                            <div>
+                                <p class="sz-section-eyebrow">Training gear</p>
+                                <h2>Accessories</h2>
+                            </div>
+                            <a class="sz-text-link" t-att-href="request.env.ref('app_one.public_category_shakers').sudo().website_url">Shop accessories <span aria-hidden="true">→</span></a>
+                        </div>
+                        <div class="row g-4">
+                            <div class="col-6 col-lg-4">
+                                <article class="sz-category-card sz-category-page-card">
+                                    <a class="sz-category-card-link" t-att-href="request.env.ref('app_one.public_category_shakers').sudo().website_url">
+                                        <img class="sz-product-photo" src="/app_one/static/src/img/catalog-smart-shaker.webp" alt="Smart Shaker" loading="lazy"/>
+                                        <div class="sz-category-card-copy"><p class="sz-category-eyebrow">Accessories</p><h3>Hydration</h3><span class="sz-category-link-label">View products <span aria-hidden="true">→</span></span></div>
+                                    </a>
+                                </article>
+                            </div>
+                        </div>
+                    </section>
+
+                    <t t-set="gift_card" t-value="request.env['product.template'].sudo().search([('default_code', '=', 'GIFT-CARD'), ('website_published', '=', True)], limit=1)"/>
+                    <section t-if="gift_card" class="sz-gift-card-promo">
+                        <img src="/app_one/static/src/img/catalog-gift-card.webp" alt="SUPPZONE Gift Card" loading="lazy"/>
+                        <div>
+                            <p class="sz-section-eyebrow">A gift for their next session</p>
+                            <h2>Gift Card</h2>
+                            <a class="sz-button" t-att-href="gift_card.website_url">View gift card</a>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </t>
+    </template>
+</odoo>

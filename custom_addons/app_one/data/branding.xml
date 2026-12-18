@@ -1,0 +1,7 @@
+<odoo>
+    <function model="website" name="_apply_suppzone_branding"/>
+    <function model="website" name="_ensure_suppzone_shop_categories"/>
+    <function model="website" name="_ensure_suppzone_categories_menu"/>
+    <function model="website" name="_ensure_suppzone_wishlist_menu"/>
+    <function model="website" name="_ensure_suppzone_product_reviews"/>
+</odoo>

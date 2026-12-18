@@ -8,6 +8,7 @@
         <field name="arch" type="xml">
             <list class="header_theme">
                 <field name="name"/>
+                <field name="website_product_id" optional="show"/>
                 <field name="category"/>
                 <field name="price"/>
                 <field name="stock_quantity"/>
@@ -36,6 +37,7 @@
         <group string="Product Details">
             <field name="category"/>
             <field name="description"/>
+            <field name="website_product_id" options="{'no_create': True}"/>
        	 </group>
         	<group string="Inventory and Pricing">
             <field name="price"/>

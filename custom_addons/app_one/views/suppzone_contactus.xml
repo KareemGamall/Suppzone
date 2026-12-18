@@ -1,0 +1,10 @@
+<odoo>
+    <template id="suppzone_contactus" inherit_id="website.contactus" name="SUPPZONE Contact Page">
+        <xpath expr="//h1[normalize-space()='Contact us']/following-sibling::p[1]" position="replace">
+            <p class="lead">Questions about your order or our products? Contact the SUPPZONE team.</p>
+        </xpath>
+        <xpath expr="//input[@id='contact2']" position="attributes">
+            <attribute name="placeholder">+20 100 458 8896</attribute>
+        </xpath>
+    </template>
+</odoo>

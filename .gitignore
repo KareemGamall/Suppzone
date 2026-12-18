@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+private-backups/
+private-migrations/
+backups/
+*.dump
+*.dump.gz
+*.tar.gz
+__pycache__/
+*.py[cod]

@@ -1,0 +1,33 @@
+<odoo>
+    <data>
+        <record id="suppzone_demo_category" model="product.public.category">
+            <field name="name">Supplements</field>
+            <field name="website_published" eval="True"/>
+        </record>
+        <record id="public_category_creatine" model="product.public.category">
+            <field name="name">Creatine</field>
+            <field name="parent_id" ref="app_one.suppzone_demo_category"/>
+            <field name="website_published" eval="True"/>
+        </record>
+        <record id="public_category_whey" model="product.public.category">
+            <field name="name">Protein</field>
+            <field name="parent_id" ref="app_one.suppzone_demo_category"/>
+            <field name="website_published" eval="True"/>
+        </record>
+        <record id="public_category_pre_workout" model="product.public.category">
+            <field name="name">Pre-Workout</field>
+            <field name="parent_id" ref="app_one.suppzone_demo_category"/>
+            <field name="website_published" eval="True"/>
+        </record>
+        <record id="public_category_shakers" model="product.public.category">
+            <field name="name">Accessories</field>
+            <field name="parent_id" eval="False"/>
+            <field name="website_published" eval="True"/>
+        </record>
+        <record id="public_category_gift_card" model="product.public.category">
+            <field name="name">Gift Card</field>
+            <field name="parent_id" eval="False"/>
+            <field name="website_published" eval="False"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,45 @@
+<odoo>
+    <template id="suppzone_header_contact" inherit_id="website.header_text_element" name="SUPPZONE Header Contact">
+        <xpath expr="//a[starts-with(@href, 'tel:')]" position="attributes">
+            <attribute name="href" remove="1"/>
+            <attribute name="t-att-href">'tel:%s' % (website.company_id.sudo().partner_id.phone or '').replace(' ', '')</attribute>
+        </xpath>
+        <xpath expr="//a[starts-with(@href, 'tel:')]//span[hasclass('o_force_ltr')]" position="replace">
+            <span class="o_force_ltr" t-out="website.company_id.sudo().partner_id.phone"/>
+        </xpath>
+        <xpath expr="//a[starts-with(@href, 'mailto:')]" position="attributes">
+            <attribute name="href" remove="1"/>
+            <attribute name="t-att-href">'mailto:' + (website.company_id.sudo().partner_id.email or '')</attribute>
+        </xpath>
+        <xpath expr="//a[starts-with(@href, 'mailto:')]/small" position="replace">
+            <small>
+                <i class="oi oi-1x oi-fw oi-filled me-1" data-icon="mail"/>
+                <t t-out="website.company_id.sudo().partner_id.email"/>
+            </small>
+        </xpath>
+        <xpath expr="//t[@t-elif=&quot;_txt_elt_content == 'mail_stretched'&quot;]//a" position="attributes">
+            <attribute name="href" remove="1"/>
+            <attribute name="t-att-href">'tel:%s' % (website.company_id.sudo().partner_id.phone or '').replace(' ', '')</attribute>
+        </xpath>
+        <xpath expr="//t[@t-elif=&quot;_txt_elt_content == 'mail_stretched'&quot;]//a//span[hasclass('o_force_ltr')]" position="replace">
+            <span class="o_force_ltr"><small t-out="website.company_id.sudo().partner_id.phone"/></span>
+        </xpath>
+        <xpath expr="//t[@t-else]//a[starts-with(@href, 'tel:')]" position="attributes">
+            <attribute name="href" remove="1"/>
+            <attribute name="t-att-href">'tel:%s' % (website.company_id.sudo().partner_id.phone or '').replace(' ', '')</attribute>
+        </xpath>
+        <xpath expr="//t[@t-else]//a//span[hasclass('o_force_ltr')]" position="replace">
+            <span class="o_force_ltr"><small t-out="website.company_id.sudo().partner_id.phone"/></span>
+        </xpath>
+        <xpath expr="//t[@t-elif=&quot;_txt_elt_content == 'mail'&quot;]//a" position="attributes">
+            <attribute name="href" remove="1"/>
+            <attribute name="t-att-href">'mailto:' + (website.company_id.sudo().partner_id.email or '')</attribute>
+        </xpath>
+        <xpath expr="//t[@t-elif=&quot;_txt_elt_content == 'mail'&quot;]//a/small" position="replace">
+            <small>
+                <i class="oi oi-1x oi-fw oi-filled me-1" data-icon="mail"/>
+                <t t-out="website.company_id.sudo().partner_id.email"/>
+            </small>
+        </xpath>
+    </template>
+</odoo>

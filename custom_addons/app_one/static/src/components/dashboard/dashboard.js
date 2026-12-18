@@ -8,11 +8,27 @@ class SupplementDashboard extends Component {
     static template = "app_one.SupplementDashboard";
 
     setup() {
-        this.state = proxy({ total: 0, clicks: 0 });
+        this.state = proxy({
+            total: 0,
+            clicks: 0,
+            topProducts: [],
+            abandonedCartCount: 0,
+            metricsAvailable: true,
+            loading: true,
+        });
         this.orm = useService("orm");
 
         onWillStart(async () => {
-            this.state.total = await this.orm.searchCount("supplement", []);
+            try {
+                const metrics = await this.orm.call("supplement", "get_dashboard_metrics", []);
+                this.state.total = metrics.supplement_count;
+                this.state.topProducts = metrics.top_products;
+                this.state.abandonedCartCount = metrics.abandoned_cart_count;
+            } catch {
+                this.state.metricsAvailable = false;
+            } finally {
+                this.state.loading = false;
+            }
         });
     }
 

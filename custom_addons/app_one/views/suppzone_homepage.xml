@@ -2,55 +2,6 @@
     <template id="suppzone_homepage" inherit_id="website.homepage" name="SUPPZONE Homepage">
         <xpath expr="//div[@id='wrap']" position="replace">
             <div id="wrap" class="oe_structure">
-                <style>
-                    .sz-home { --sz-blue: #14547d; --sz-dark: #121820; color: var(--sz-dark); }
-                    .sz-home h1, .sz-home h2, .sz-home h3 { font-weight: 900; }
-                    .sz-home .sz-hero {
-                        min-height: 580px;
-                        display: grid;
-                        place-items: center;
-                        padding: 5rem 1.25rem;
-                        text-align: center;
-                        color: white;
-                        background: linear-gradient(#0004, #0008),
-                            url('/app_one/static/src/img/suppzone-hero.webp') center / cover no-repeat #121820;
-                    }
-                    .sz-home .sz-hero h1 { color: white; font-size: clamp(3rem, 7vw, 5rem); }
-                    .sz-home .sz-hero p { max-width: 65rem; margin: 1rem auto 1.5rem; }
-                    .sz-home .sz-button {
-                        display: inline-block;
-                        padding: .75rem 1.5rem;
-                        border-radius: 50rem;
-                        background: var(--sz-blue);
-                        color: white;
-                        text-decoration: none;
-                    }
-                    .sz-home .sz-section { padding: clamp(3rem, 6vw, 5rem) 0; }
-                    .sz-home .sz-card {
-                        height: 100%;
-                        padding: 1.5rem;
-                        border: 1px solid #e6eaf0;
-                        border-radius: 1rem;
-                        background: white;
-                    }
-                    .sz-home .sz-feature {
-                        display: flex;
-                        align-items: flex-end;
-                        min-height: 21rem;
-                        padding: 1.75rem;
-                        border-radius: 1rem;
-                        background-position: center;
-                        background-size: cover;
-                        color: white;
-                    }
-                    .sz-home .sz-feature h3 { color: white; }
-                    .sz-home .sz-strip { padding: 1.25rem; text-align: center; background: var(--sz-blue); color: white; }
-                    .sz-home .sz-muted { background: #f3f6f8; }
-                    .sz-home .sz-product-photo { width: 100%; height: 12rem; object-fit: contain; }
-                    .sz-home details { padding: 1rem 0; border-bottom: 1px solid #e0e5eb; }
-                    .sz-home summary { font-weight: 700; cursor: pointer; }
-                </style>
-
                 <main class="sz-home">
                     <section class="sz-hero">
                         <div>
@@ -81,34 +32,55 @@
                     <section class="container pb-5">
                         <div class="row g-3">
                             <div class="col-lg-4">
-                                <article class="sz-feature" style="background-image: linear-gradient(transparent, #000b), url('/app_one/static/src/img/home-creatine.webp');">
-                                    <div><div>Discover</div><h3>Creatine</h3><a href="/shop?search=Creatine" class="sz-button">Shop Creatine</a></div>
+                                <article class="sz-feature sz-feature-creatine">
+                                    <div class="sz-feature-copy">
+                                        <p class="sz-feature-kicker">Strength training</p>
+                                        <h3>Creatine</h3>
+                                        <a t-att-href="request.env.ref('app_one.public_category_creatine').sudo().website_url" class="sz-button">Explore creatine</a>
+                                    </div>
                                 </article>
                             </div>
                             <div class="col-lg-4">
-                                <article class="sz-feature" style="background-image: linear-gradient(transparent, #000b), url('/app_one/static/src/img/home-whey.webp');">
-                                    <div><h3>Whey Proteins</h3><a href="/shop?search=Whey" class="sz-button">Shop Whey Proteins</a></div>
+                                <article class="sz-feature sz-feature-whey">
+                                    <div class="sz-feature-copy">
+                                        <p class="sz-feature-kicker">Recovery</p>
+                                        <h3>Whey protein</h3>
+                                        <a t-att-href="request.env.ref('app_one.public_category_whey').sudo().website_url" class="sz-button">Explore whey</a>
+                                    </div>
                                 </article>
                             </div>
                             <div class="col-lg-4">
-                                <article class="sz-feature" style="background-image: linear-gradient(transparent, #000b), url('/app_one/static/src/img/home-fuel.webp');">
-                                    <div><h3>Fuel Your Goals</h3><p class="mb-0">Need a simple way to restock your favorite supplements? We make repeat orders quick and convenient for every member.</p></div>
+                                <article class="sz-feature sz-feature-routine">
+                                    <div class="sz-feature-copy">
+                                        <p class="sz-feature-kicker">Daily performance</p>
+                                        <h3>Build your routine</h3>
+                                        <p>Find the essentials for training, recovery, and the days in between.</p>
+                                        <a href="/shop" class="sz-button">Explore the shop</a>
+                                    </div>
                                 </article>
                             </div>
                         </div>
                     </section>
 
-                    <div class="sz-strip">Free Shipping • Secure payment • Easy Returns</div>
+                    <div class="sz-strip">
+                        <p class="sz-strip-title">Fuel your next rep.</p>
+                        <p class="sz-strip-copy">Supplements for strength, recovery, and daily training.</p>
+                    </div>
 
                     <section class="sz-section sz-muted">
                         <div class="container">
                             <div class="row g-4 text-center">
-                                <t t-foreach="[('Creatine', 'product-creatine', 'Creatine'), ('Pre-Workout', 'product-pre-workout', 'Pre-Workout'), ('Whey', 'product-whey', 'Whey'), ('Hydration', 'product-shaker', 'Shaker')]" t-as="card">
+                                <t t-foreach="[('Creatine', 'catalog-creatine-ganic.webp', 'app_one.public_category_creatine'), ('Pre-Workout', 'catalog-pre-workout.webp', 'app_one.public_category_pre_workout'), ('Whey', 'catalog-whey-protein.webp', 'app_one.public_category_whey'), ('Hydration', 'catalog-smart-shaker.webp', 'app_one.public_category_shakers')]" t-as="card">
                                     <div class="col-6 col-lg-3">
-                                        <article class="sz-card">
-                                            <img class="sz-product-photo mb-3" t-att-src="'/app_one/static/src/img/' + card[1]" t-att-alt="card[0]" loading="lazy"/>
-                                            <h3 class="h5" t-out="card[0]"/>
-                                            <a class="sz-button" t-att-href="'/shop?search=' + card[2]">View All</a>
+                                        <article class="sz-category-card">
+                                            <a class="sz-category-card-link" t-att-href="request.env.ref(card[2]).sudo().website_url">
+                                                <img class="sz-product-photo" t-att-src="'/app_one/static/src/img/' + card[1]" t-att-alt="card[0]" loading="lazy"/>
+                                                <div class="sz-category-card-copy">
+                                                    <p class="sz-category-eyebrow">SUPPZONE collection</p>
+                                                    <h3 t-out="card[0]"/>
+                                                    <span class="sz-category-link-label">Explore category <span aria-hidden="true">→</span></span>
+                                                </div>
+                                            </a>
                                         </article>
                                     </div>
                                 </t>
@@ -116,12 +88,47 @@
                         </div>
                     </section>
 
-                    <section class="sz-section container text-center">
-                        <div class="row g-4">
-                            <div class="col-6 col-lg-3"><div class="display-6 fw-bold">24/7</div>Customer Service</div>
-                            <div class="col-6 col-lg-3"><div class="display-6 fw-bold">45%</div>New orders</div>
-                            <div class="col-6 col-lg-3"><div class="display-6 fw-bold">8+</div>Best sellers</div>
-                            <div class="col-6 col-lg-3"><div class="display-6 fw-bold">15%</div>Muscle Gain</div>
+                    <t t-set="home_products" t-value="request.env['product.template'].sudo().search([('website_published', '=', True), ('sale_ok', '=', True), ('website_id', 'in', [False, website.id])], limit=5, order='website_sequence, id')"/>
+                    <t t-if="home_products">
+                        <t t-set="home_prices" t-value="home_products._get_sales_prices(request.pricelist, request.fiscal_position, website)"/>
+                        <section class="sz-section container sz-products">
+                            <div class="sz-section-heading">
+                                <div>
+                                    <p class="sz-section-eyebrow">The SUPPZONE lineup</p>
+                                    <h2>Shop our products</h2>
+                                </div>
+                                <a class="sz-text-link" href="/shop">View the full shop <span aria-hidden="true">→</span></a>
+                            </div>
+                            <div class="row g-4">
+                                <t t-foreach="home_products" t-as="product">
+                                    <t t-set="home_price" t-value="home_prices[product.id]"/>
+                                    <div class="col-6 col-md-4 col-lg-3">
+                                        <article class="sz-product-card">
+                                            <a class="sz-product-card-image" t-att-href="product.website_url" t-att-aria-label="'View ' + product.name">
+                                                <img t-att-src="website.image_url(product, 'image_512')" t-att-alt="product.name" loading="lazy"/>
+                                            </a>
+                                            <div class="sz-product-card-copy">
+                                                <h3><a t-att-href="product.website_url" t-out="product.name"/></h3>
+                                                <div class="sz-product-card-price">
+                                                    <span t-out="home_price['price_reduce']" t-options="{'widget': 'monetary', 'display_currency': request.pricelist.currency_id}"/>
+                                                    <del t-if="home_price.get('base_price') and home_price['base_price'] &gt; home_price['price_reduce']" t-out="home_price['base_price']" t-options="{'widget': 'monetary', 'display_currency': request.pricelist.currency_id}"/>
+                                                </div>
+                                                <a class="sz-product-card-action" t-att-href="product.website_url">View product <span aria-hidden="true">→</span></a>
+                                            </div>
+                                        </article>
+                                    </div>
+                                </t>
+                            </div>
+                        </section>
+                    </t>
+
+                    <section class="sz-section sz-categories-prompt">
+                        <div class="container sz-categories-prompt-inner">
+                            <div>
+                                <p class="sz-section-eyebrow">Browse by category</p>
+                                <h2>Find the right fit for your routine</h2>
+                            </div>
+                            <a class="sz-button" href="/categories">Explore categories</a>
                         </div>
                     </section>
 
