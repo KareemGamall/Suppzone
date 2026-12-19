@@ -10,6 +10,7 @@
                 <field name="name"/>
                 <field name="website_product_id" optional="show"/>
                 <field name="category"/>
+                <field name="state"/>
                 <field name="price"/>
                 <field name="stock_quantity"/>
                 <field name="available"/>
@@ -25,8 +26,16 @@
         <field name="arch" type="xml">
             <form>
 <header>
-    <field name="state" widget="statusbar"
-           options="{'clickable': 1}"/>
+    <button name="action_put_in_stock" type="object" string="Put In Stock"
+            class="oe_highlight" invisible="state != 'draft'"/>
+    <button name="action_mark_sold_out" type="object" string="Mark Sold Out"
+            class="oe_highlight" invisible="state != 'in_stock'"/>
+    <button name="action_restock" type="object" string="Restock"
+            class="oe_highlight" invisible="state != 'sold_out'"/>
+    <button name="action_return_to_draft" type="object" string="Return to Draft"
+            invisible="state == 'draft'"/>
+    <field name="state" widget="statusbar" readonly="1"
+           statusbar_visible="draft,in_stock,sold_out"/>
 </header>
  		<sheet>
     	<div class="oe_title">
@@ -39,7 +48,7 @@
             <field name="description"/>
             <field name="website_product_id" options="{'no_create': True}"/>
        	 </group>
-        	<group string="Inventory and Pricing">
+        <group string="Inventory and Pricing">
             <field name="price"/>
             <field name="stock_quantity"/>
             <field name="available"/>
@@ -57,15 +66,25 @@
         <search>
             <field name="name"/>
             <field name="category"/>
-		<filter name="available_only" string="Available"
-        domain="[('available', '=', True)]"/>
-<filter name="unavailable_only" string="Unavailable"
-        domain="[('available', '=', False)]"/>
-<separator/>
-<filter name="group_by_category" string="Category"
-        context="{'group_by': 'category'}"/>
-<filter name="group_by_availability" string="Availability"
-        context="{'group_by': 'available'}"/>
+            <field name="state"/>
+            <filter name="available_only" string="Available"
+                    domain="[('available', '=', True)]"/>
+            <filter name="unavailable_only" string="Unavailable"
+                    domain="[('available', '=', False)]"/>
+            <separator/>
+            <filter name="state_draft" string="Draft"
+                    domain="[('state', '=', 'draft')]"/>
+            <filter name="state_in_stock" string="In Stock"
+                    domain="[('state', '=', 'in_stock')]"/>
+            <filter name="state_sold_out" string="Sold Out"
+                    domain="[('state', '=', 'sold_out')]"/>
+            <separator/>
+            <filter name="group_by_category" string="Category"
+                    context="{'group_by': 'category'}"/>
+            <filter name="group_by_availability" string="Availability"
+                    context="{'group_by': 'available'}"/>
+            <filter name="group_by_state" string="Workflow Status"
+                    context="{'group_by': 'state'}"/>
         </search>
     </field>
 </record>

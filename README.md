@@ -78,6 +78,10 @@ The catalog is ready when the setup command prints `SUPPZONE catalog ready: 5 pu
 
 Confirm the product images on `/shop`, then open the Categories and Wishlist links and check a product's related products and Reviews sections. At checkout, verify the two delivery choices and two payment options. The four Supplement records remain Draft with zero stock until actual inventory is entered. Shop items are kept independent of those inventory records, so the catalog does not present fabricated stock quantities.
 
+### Supplement inventory workflow
+
+New supplement records start in Draft. To move one to In Stock, link its shop product, enter a positive stock quantity, leave Available enabled, and select **Put In Stock**. The item is then published in the shop. Select **Mark Sold Out** to set its stock to zero, disable availability, and unpublish the linked shop product. After entering new stock, select **Restock** to return a sold-out item to In Stock. If stock is changed to zero while an item is in stock, Odoo moves it to Sold Out automatically. **Return to Draft** withdraws the linked product and keeps its current stock count. Invalid transitions, negative stock, and unlinking a shop product while In Stock are rejected.
+
 ## Isolated acceptance test
 
 Run write tests in a separate Compose project and database. This keeps the default `suppzone` database and its volumes separate. Stop another project first if it is using port 8069. The test database name is `suppzone_audit`.
